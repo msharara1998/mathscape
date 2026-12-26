@@ -1,0 +1,66 @@
+[project]
+name = "mathscape"
+version = "0.1.0"
+description = "Create wallpapers from famous shapes in mathematics"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mohammad Sharara" }]
+requires-python = ">=3.12"
+keywords = ["fractal", "strange-attractor", "generative-art", "mathematics", "wallpaper"]
+classifiers = [
+    "Environment :: Console",
+    "Programming Language :: Python :: 3",
+    "Topic :: Artistic Software",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.3",
+    "pillow>=12.3.0",
+]
+
+[project.scripts]
+mathscape = "mathscape.cli:main"
+
+[project.urls]
+Documentation = "https://github.com/msharara1998/mathscape/wiki"
+Repository = "https://github.com/msharara1998/mathscape"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.16.10",
+    "ty>=1.5.0",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "A",    # names that hide builtins
+    "ANN",  # type annotations
+    "ARG",  # unused arguments
+    "B",    # likely bugs
+    "C4",   # comprehensions
+    "D",    # docstrings
+    "E",    # code style
+    "F",    # errors
+    "I",    # import order
+    "N",    # naming
+    "NPY",  # numpy
+    "PTH",  # pathlib
+    "RET",  # return statements
+    "RUF",  # ruff's own rules
+    "SIM",  # simplifications
+    "UP",   # modern syntax
+    "W",    # whitespace
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

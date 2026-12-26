@@ -1,0 +1,16 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Wallpapers created in the project folder
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp

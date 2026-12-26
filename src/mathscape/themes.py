@@ -1,11 +1,12 @@
 """Color themes. Every theme works with every painter."""
 
 from dataclasses import dataclass
+from typing import TypeAlias
 
 import matplotlib
 from matplotlib.colors import Colormap, LinearSegmentedColormap
 
-type ColorStop = tuple[float, str]
+ColorStop: TypeAlias = tuple[float, str]
 
 
 @dataclass(frozen=True, slots=True)

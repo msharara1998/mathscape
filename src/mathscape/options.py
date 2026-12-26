@@ -4,9 +4,12 @@ import argparse
 import math
 from collections.abc import Callable
 from dataclasses import field
+from typing import TypeVar
+
+T = TypeVar("T")
 
 
-def option[T](default: T, help_text: str, parse: Callable[[str], T]) -> T:
+def option(default: T, help_text: str, parse: Callable[[str], T]) -> T:
     """Declare one command line option as a field of a shape.
 
     The field ``start_angle`` becomes the option ``--start-angle``.

@@ -1,13 +1,14 @@
 """Size of the picture, and the number types that shapes and painters share."""
 
 from dataclasses import dataclass
+from typing import TypeAlias
 
 import numpy as np
 from numpy.typing import NDArray
 from PIL import Image
 
-type FloatArray = NDArray[np.float64]
-type ComplexArray = NDArray[np.complex128]
+FloatArray: TypeAlias = NDArray[np.float64]
+ComplexArray: TypeAlias = NDArray[np.complex128]
 
 
 @dataclass(frozen=True, slots=True)

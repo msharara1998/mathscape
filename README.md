@@ -1,5 +1,10 @@
 # mathscape
 
+[![PyPI version](https://img.shields.io/pypi/v/mathscape?label=pypi)](https://pypi.org/project/mathscape/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mathscape)](https://pypi.org/project/mathscape/)
+[![License: MIT](https://img.shields.io/github/license/msharara1998/mathscape)](https://github.com/msharara1998/mathscape/blob/main/LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/msharara1998/mathscape/checks.yml?branch=main&label=CI&logo=github)](https://github.com/msharara1998/mathscape/actions/workflows/checks.yml)
+
 Create wallpapers from famous shapes in mathematics, with one command.
 
 ![White and blue spirals on a dark blue background](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/julia-frost.webp)
@@ -47,9 +52,18 @@ Then open a new terminal. If something goes wrong, see the [uv installation guid
    ```
 
 To get a newer version later, run `uv tool upgrade mathscape`. To remove it, run `uv tool uninstall mathscape`.
-If you use pip and Python 3.12 or newer, `pip install mathscape` works too.
+If you use pip and Python 3.10 or newer, `pip install mathscape` works too.
 
 ## Shapes
+
+| Shape | Command | What it looks like |
+| --- | --- | --- |
+| [Julia set](#julia-set) | `mathscape julia` | Endless spirals |
+| [Mandelbrot set](#mandelbrot-set) | `mathscape mandelbrot` | The most famous fractal, with new detail at every zoom |
+| [Lorenz attractor](#lorenz-attractor) | `mathscape lorenz` | A butterfly made of thin lines |
+| [Clifford attractor](#clifford-attractor) | `mathscape clifford` | Soft folds, like silk |
+
+**Planned, not available yet:** Burning Ship, Newton fractal, Rössler attractor, Aizawa attractor, spirograph, harmonograph, De Jong attractor and Barnsley fern. The [plan](https://github.com/msharara1998/mathscape/wiki/Plan-for-new-shapes) has the details.
 
 Run `mathscape list` to see all shapes, and `mathscape julia --help` to see the options of one shape.
 The pictures below are small previews. The commands create the full 1920x1080 pictures.

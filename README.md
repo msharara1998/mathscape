@@ -2,13 +2,13 @@
 
 Create wallpapers from famous shapes in mathematics, with one command.
 
-![White and blue spirals on a dark blue background](images/julia-frost.webp)
+![White and blue spirals on a dark blue background](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/julia-frost.webp)
 
 Each picture comes from a short formula, repeated many times. Change one number and you get a new picture.
 
 ## What you need
 
-You need [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/), a free tool that installs Python and everything else for you.
+You need [uv](https://docs.astral.sh/uv/), a free tool that installs Python and everything else for you.
 
 Install uv on Linux or macOS:
 
@@ -29,7 +29,7 @@ Then open a new terminal. If something goes wrong, see the [uv installation guid
 1. Install mathscape:
 
    ```bash
-   uv tool install git+https://github.com/msharara1998/mathscape
+   uv tool install mathscape
    ```
 
 2. Create your first wallpaper:
@@ -47,6 +47,7 @@ Then open a new terminal. If something goes wrong, see the [uv installation guid
    ```
 
 To get a newer version later, run `uv tool upgrade mathscape`. To remove it, run `uv tool uninstall mathscape`.
+If you use pip and Python 3.12 or newer, `pip install mathscape` works too.
 
 ## Shapes
 
@@ -57,13 +58,13 @@ The pictures below are small previews. The commands create the full 1920x1080 pi
 
 Take a point, square it, add a fixed number `c`, and repeat. The colors show how fast each point flies away.
 
-![Two large white and blue spirals](images/julia-frost.webp)
+![Two large white and blue spirals](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/julia-frost.webp)
 
 ```bash
 mathscape julia --theme frost --c=-0.7269+0.2j --output julia-frost.png
 ```
 
-![Cream and red pinwheels on near-black](images/julia-ember.webp)
+![Cream and red pinwheels on near-black](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/julia-ember.webp)
 
 ```bash
 mathscape julia --theme ember --c=-0.4+0.59j --zoom 0.9 --output julia-ember.png
@@ -80,13 +81,13 @@ mathscape julia --theme ember --c=-0.4+0.59j --zoom 0.9 --output julia-ember.png
 
 The same formula, but now `c` changes across the picture and every point starts at 0. You can zoom in and keep finding new detail.
 
-![The Mandelbrot set with a glowing blue edge](images/mandelbrot-frost.webp)
+![The Mandelbrot set with a glowing blue edge](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/mandelbrot-frost.webp)
 
 ```bash
 mathscape mandelbrot --output mandelbrot-frost.png
 ```
 
-![A cyan spiral that looks like the tail of a seahorse](images/mandelbrot-tail.webp)
+![A cyan spiral that looks like the tail of a seahorse](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/mandelbrot-tail.webp)
 
 ```bash
 mathscape mandelbrot --theme classic --center=-0.7435+0.1314j --zoom 700 --iterations 500 --output mandelbrot-tail.png
@@ -102,13 +103,13 @@ mathscape mandelbrot --theme classic --center=-0.7435+0.1314j --zoom 700 --itera
 
 In 1963, the weather scientist Edward Lorenz wrote three short equations that describe moving air. Their path looks like a butterfly. The lines start very close together and still end up far apart. This is called the butterfly effect.
 
-![Orange and yellow butterfly on near-black](images/lorenz-ember.webp)
+![Orange and yellow butterfly on near-black](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/lorenz-ember.webp)
 
 ```bash
 mathscape lorenz --theme ember --rotation 0 --lines 10 --output lorenz-ember.png
 ```
 
-![Navy and red butterfly on a cream background](images/lorenz-paper.webp)
+![Navy and red butterfly on a cream background](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/lorenz-paper.webp)
 
 ```bash
 mathscape lorenz --theme paper --rotation 70 --rho 35 --lines 8 --output lorenz-paper.png
@@ -125,13 +126,13 @@ mathscape lorenz --theme paper --rotation 70 --rho 35 --lines 8 --output lorenz-
 
 Millions of points jump around by a simple rule. Where many points land, the picture gets bright.
 
-![Glowing orange folds on black](images/clifford-ember.webp)
+![Glowing orange folds on black](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/clifford-ember.webp)
 
 ```bash
 mathscape clifford --output clifford-ember.png
 ```
 
-![Blue and green glass-like folds on dark teal](images/clifford-aurora.webp)
+![Blue and green glass-like folds on dark teal](https://raw.githubusercontent.com/msharara1998/mathscape/main/images/clifford-aurora.webp)
 
 ```bash
 mathscape clifford --theme aurora --a 1.7 --b 1.7 --c 0.6 --d 1.2 --output clifford-aurora.png
@@ -158,9 +159,13 @@ For a phone, try `--width 1080 --height 2400`.
 > **Important:** If a value starts with a minus and contains `j`, use an equals sign, as in `--c=-0.4+0.6j`.
 > With a space, it is mistaken for another option.
 
+## Learn more
+
+The [wiki](https://github.com/msharara1998/mathscape/wiki) explains the ideas behind the pictures and lists the shapes that are planned.
+
 ## Add your own shape
 
-A new shape needs one new file. The guide [Add your own shape](docs/add-a-shape.md) shows every step with a complete example.
+A new shape needs one new file. The guide [Add your own shape](https://github.com/msharara1998/mathscape/blob/main/docs/add-a-shape.md) shows every step with a complete example.
 
 To work on the code:
 
@@ -191,4 +196,4 @@ uv run pytest
 
 ## License
 
-Free to use, change and share under the [MIT License](LICENSE).
+Free to use, change and share under the [MIT License](https://github.com/msharara1998/mathscape/blob/main/LICENSE).

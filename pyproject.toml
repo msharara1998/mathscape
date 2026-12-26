@@ -5,6 +5,7 @@ description = "Create wallpapers from famous shapes in mathematics"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "Mohammad Sharara" }]
 requires-python = ">=3.12"
 keywords = ["fractal", "strange-attractor", "generative-art", "mathematics", "wallpaper"]
 classifiers = [
@@ -23,6 +24,7 @@ dependencies = [
 mathscape = "mathscape.cli:main"
 
 [project.urls]
+Documentation = "https://github.com/msharara1998/mathscape/wiki"
 Repository = "https://github.com/msharara1998/mathscape"
 
 [build-system]

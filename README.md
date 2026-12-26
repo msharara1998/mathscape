@@ -173,13 +173,22 @@ For a phone, try `--width 1080 --height 2400`.
 > **Important:** If a value starts with a minus and contains `j`, use an equals sign, as in `--c=-0.4+0.6j`.
 > With a space, it is mistaken for another option.
 
+## How it works
+
+Every command follows the same path. The shape does the math. A painter turns the math into a picture, in the colors of your theme.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/msharara1998/mathscape/main/docs/how-it-works-dark.svg">
+  <img alt="Diagram: you type a command, mathscape reads the options and finds the shape. Julia and Mandelbrot give one value per pixel to the field painter. Lorenz gives lines to the curve painter. Clifford gives millions of points to the density painter. Your own shape can use any painter. Every path ends with a saved PNG, JPG or WebP file." src="https://raw.githubusercontent.com/msharara1998/mathscape/main/docs/how-it-works-light.svg" width="100%">
+</picture>
+
 ## Learn more
 
 The [wiki](https://github.com/msharara1998/mathscape/wiki) explains the ideas behind the pictures and lists the shapes that are planned.
 
 ## Add your own shape
 
-A new shape needs one new file. The guide [Add your own shape](https://github.com/msharara1998/mathscape/blob/main/docs/add-a-shape.md) shows every step with a complete example.
+A new shape needs one new file and two small changes in the registry, which is the list of shapes. The guide [Add your own shape](https://github.com/msharara1998/mathscape/blob/main/docs/add-a-shape.md) shows every step with a complete example.
 
 To work on the code:
 

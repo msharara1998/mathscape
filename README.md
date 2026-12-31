@@ -1,6 +1,7 @@
 # mathscape
 
-[![PyPI version](https://img.shields.io/pypi/v/mathscape?label=pypi)](https://pypi.org/project/mathscape/)
+[![GitHub release](https://img.shields.io/github/v/release/msharara1998/mathscape?label=release&logo=github&cacheSeconds=3600)](https://github.com/msharara1998/mathscape/releases)
+[![PyPI version](https://img.shields.io/pypi/v/mathscape?label=pypi&cacheSeconds=3600)](https://pypi.org/project/mathscape/)
 [![Python versions](https://img.shields.io/pypi/pyversions/mathscape)](https://pypi.org/project/mathscape/)
 [![License: MIT](https://img.shields.io/github/license/msharara1998/mathscape)](https://github.com/msharara1998/mathscape/blob/main/LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/msharara1998/mathscape/checks.yml?branch=main&label=CI&logo=github)](https://github.com/msharara1998/mathscape/actions/workflows/checks.yml)
@@ -51,7 +52,7 @@ Then open a new terminal. If something goes wrong, see the [uv installation guid
    mathscape lorenz --theme ember --resolution 4k
    ```
 
-To get a newer version later, run `uv tool upgrade mathscape`. To remove it, run `uv tool uninstall mathscape`.
+To get a newer version later, run `uv tool upgrade mathscape`. The [release notes](#release-notes) show what changed. To remove it, run `uv tool uninstall mathscape`.
 If you use pip and Python 3.10 or newer, `pip install mathscape` works too.
 
 ## Shapes
@@ -424,7 +425,7 @@ Every command follows the same path. The shape does the math. A painter turns th
 
 ## Learn more
 
-The [wiki](https://github.com/msharara1998/mathscape/wiki) explains the ideas and the math behind the pictures.
+The [wiki](https://github.com/msharara1998/mathscape/wiki) explains the ideas and the math behind the pictures. Its [gallery](https://github.com/msharara1998/mathscape/wiki/Gallery) shows the main forms of every shape.
 
 ## Add your own shape
 
@@ -459,6 +460,27 @@ uv run ruff check
 uv run ty check
 uv run pytest
 ```
+
+## Release notes
+
+### 0.2.0 (31 December 2026)
+
+- **Eight new shapes:** Burning Ship, Newton fractal, Rössler attractor, Aizawa attractor, spirograph, harmonograph, De Jong attractor and Barnsley fern.
+- **New options for the older shapes:** `--power` for Julia and Mandelbrot, `--z-start` for Mandelbrot, `--turn`, `--tilt` and `--time-step` for Lorenz, and `--rotation` for Clifford.
+- **Python functions:** `create_shape` creates a shape by name, and `describe_shape` lists its settings. See [Use it in Python](#use-it-in-python).
+- **Changed:** Clifford values that give only a few dots now stop with a short message.
+
+### 0.1.1 (26 December 2026)
+
+- mathscape also runs on Python 3.10 and 3.11. Before, it needed 3.12 or newer.
+- It accepts older versions of numpy, matplotlib and pillow.
+
+### 0.1.0 (26 December 2026)
+
+- The first release, with four shapes: Julia set, Mandelbrot set, Lorenz attractor and Clifford attractor.
+- Eight color themes, sizes up to 4K and more, and PNG, JPG and WebP files.
+
+All versions are on the [releases page](https://github.com/msharara1998/mathscape/releases).
 
 ## License
 

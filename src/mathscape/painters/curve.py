@@ -10,15 +10,17 @@ from matplotlib.figure import Figure
 from PIL import Image, ImageFilter
 
 from mathscape.canvas import Canvas, FloatArray
+from mathscape.numeric import rotate
 from mathscape.themes import LineColors
 
 # Line widths and point sizes below were tuned on a 3840x2160 drawing at this DPI.
 REFERENCE_DPI = 100
 REFERENCE_PIXELS = 3840 * 2160
 
-# The outermost 0.5 % on each side is ignored when framing the picture, so that
-# a few wide loops do not shrink everything else.
-FRAME_PERCENTILES = (0.5, 99.5)
+# Percentiles of the positions that must be visible. Without the outermost 0.5 %
+# on each side, a few wide loops do not shrink everything else.
+FULL_RANGE = (0.0, 100.0)
+MAIN_PART = (0.5, 99.5)
 X_PADDING = 0.06
 Y_PADDING = 0.08
 
@@ -38,10 +40,12 @@ def paint_curves(
     colors: LineColors,
     *,
     rotation: float = 0.0,
+    keep_proportions: bool = False,
+    trim_outliers: bool = False,
     show_axis: bool = False,
     glow_positions: Sequence[tuple[int, float]] = (),
 ) -> Image.Image:
-    """Draw lines, stretched so that they fill the picture.
+    """Draw lines that fill the picture.
 
     Args:
         x: Horizontal positions, as an array of shape (lines, points).
@@ -49,6 +53,9 @@ def paint_curves(
         canvas: Size of the picture.
         colors: Colors to use.
         rotation: Counter-clockwise rotation in degrees.
+        keep_proportions: Keep circles round if true. If false, stretch the lines
+            until they fill the picture in both directions.
+        trim_outliers: Let the outermost 0.5 % of the lines leave the picture.
         show_axis: Draw a faint vertical axis with ticks through x = 0.
         glow_positions: Up to two glowing points. Each is a line number and a
             position along that line from 0 to 1.
@@ -60,12 +67,17 @@ def paint_curves(
     axes = figure.add_axes((0, 0, 1, 1))
     axes.set_axis_off()
 
-    rotated_x, rotated_y = _rotate(x, y, rotation)
-    axes.set_xlim(_padded_limits(rotated_x, X_PADDING))
-    axes.set_ylim(_padded_limits(rotated_y, Y_PADDING))
+    rotated_x, rotated_y = rotate(x, y, rotation)
+    percentiles = MAIN_PART if trim_outliers else FULL_RANGE
+    x_limits = _padded_limits(rotated_x, X_PADDING, percentiles)
+    y_limits = _padded_limits(rotated_y, Y_PADDING, percentiles)
+    if keep_proportions:
+        x_limits, y_limits = _equal_scale(x_limits, y_limits, canvas)
+    axes.set_xlim(x_limits)
+    axes.set_ylim(y_limits)
 
     if show_axis:
-        _draw_axis(axes, x, y, rotation, colors)
+        _draw_axis(axes, x, y, rotation, percentiles, colors)
     _draw_lines(axes, rotated_x, rotated_y, colors)
     _draw_glows(axes, rotated_x, rotated_y, colors, glow_positions)
 
@@ -88,26 +100,40 @@ def _create_figure(canvas: Canvas, colors: LineColors) -> Figure:
     return Figure(figsize=figsize, dpi=dpi, facecolor=colors.background)
 
 
-def _rotate(x: FloatArray, y: FloatArray, angle_degrees: float) -> tuple[FloatArray, FloatArray]:
-    """Rotate points counter-clockwise around the origin."""
-    angle = np.radians(angle_degrees)
-    cos, sin = np.cos(angle), np.sin(angle)
-    return x * cos - y * sin, x * sin + y * cos
-
-
-def _padded_limits(values: FloatArray, padding: float) -> tuple[float, float]:
+def _padded_limits(
+    values: FloatArray, padding: float, percentiles: tuple[float, float]
+) -> tuple[float, float]:
     """Return the range of the values, widened by a share of its length."""
-    low, high = np.percentile(values, FRAME_PERCENTILES)
+    low, high = np.percentile(values, percentiles)
     margin = (high - low) * padding
     return float(low - margin), float(high + margin)
 
 
+def _equal_scale(
+    x_limits: tuple[float, float], y_limits: tuple[float, float], canvas: Canvas
+) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Widen one of the ranges until both directions have the same scale."""
+    (left, right), (bottom, top) = x_limits, y_limits
+    unit = max((right - left) / canvas.width, (top - bottom) / canvas.height)
+    x_center, y_center = (left + right) / 2, (bottom + top) / 2
+    half_width, half_height = unit * canvas.width / 2, unit * canvas.height / 2
+    return (
+        (x_center - half_width, x_center + half_width),
+        (y_center - half_height, y_center + half_height),
+    )
+
+
 def _draw_axis(
-    axes: Axes, x: FloatArray, y: FloatArray, rotation: float, colors: LineColors
+    axes: Axes,
+    x: FloatArray,
+    y: FloatArray,
+    rotation: float,
+    percentiles: tuple[float, float],
+    colors: LineColors,
 ) -> None:
     """Draw the faint vertical axis and its ticks."""
-    left, right = _padded_limits(x, X_PADDING)
-    bottom, top = _padded_limits(y, Y_PADDING)
+    left, right = _padded_limits(x, X_PADDING, percentiles)
+    bottom, top = _padded_limits(y, Y_PADDING, percentiles)
     tick = (right - left) * TICK_HALF_WIDTH
 
     segments = [((0.0, 0.0), (bottom, top), 0.9)]
@@ -116,7 +142,7 @@ def _draw_axis(
     ]
     for segment_x, segment_y, alpha in segments:
         axes.plot(
-            *_rotate(np.array(segment_x), np.array(segment_y), rotation),
+            *rotate(np.array(segment_x), np.array(segment_y), rotation),
             color=colors.axis,
             linewidth=1.0,
             alpha=alpha,

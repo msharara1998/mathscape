@@ -1126,15 +1126,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
           <text x="775" y="131" class="t-muted" font-size="8" text-anchor="middle">PNG, JPG or WebP</text>
         </g>
 
-        <g id="node-escape" data-node-id="escape" data-node-label="Julia, Mandelbrot" tabindex="0" role="button" aria-label="Focus Julia, Mandelbrot, z → z² + c, Shape gives one value per pixel › Math" aria-pressed="false" data-node-kind="backend" data-node-sublabel="z → z² + c" data-node-context="Shape gives one value per pixel › Math">
-          <title>Julia, Mandelbrot · z → z² + c · Shape gives one value per pixel › Math</title>
+        <g id="node-escape" data-node-id="escape" data-node-label="Fractals" tabindex="0" role="button" aria-label="Focus Fractals, Julia, Newton ..., Shape gives one value per pixel › Math" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Julia, Newton ..." data-node-context="Shape gives one value per pixel › Math">
+          <title>Fractals · Julia, Newton ... · Shape gives one value per pixel › Math</title>
           <rect x="465" y="217" width="112" height="52" rx="8" class="c-mask"/>
           <rect x="465" y="217" width="112" height="52" rx="8" class="c-backend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="active" class="semantic-sigil s-backend" transform="translate(471 223) scale(0.6875)">
             <path d="M2 8h3l1.5-3.5L9 12l1.6-4H14"/>
           </g>
-          <text data-node-label="" x="521" y="248.1" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Julia, Mandelbrot</text>
-          <text x="521" y="260.2" class="t-muted" font-size="8" text-anchor="middle">z → z² + c</text>
+          <text data-node-label="" x="521" y="248.1" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">Fractals</text>
+          <text x="521" y="260.2" class="t-muted" font-size="8" text-anchor="middle">Julia, Newton ...</text>
         </g>
 
         <g id="node-pfield" data-node-id="pfield" data-node-label="Field painter" tabindex="0" role="button" aria-label="Focus Field painter, colors each value, Shape gives one value per pixel › Paint" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="colors each value" data-node-context="Shape gives one value per pixel › Paint">
@@ -1151,15 +1151,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
           <text x="655" y="261" class="t-muted" font-size="8" text-anchor="middle">colors each value</text>
         </g>
 
-        <g id="node-lorenz" data-node-id="lorenz" data-node-label="Lorenz" tabindex="0" role="button" aria-label="Focus Lorenz, three equations, Shape gives lines › Math" aria-pressed="false" data-node-kind="backend" data-node-sublabel="three equations" data-node-context="Shape gives lines › Math">
-          <title>Lorenz · three equations · Shape gives lines › Math</title>
+        <g id="node-lorenz" data-node-id="lorenz" data-node-label="Curves" tabindex="0" role="button" aria-label="Focus Curves, Lorenz, Aizawa ..., Shape gives lines › Math" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Lorenz, Aizawa ..." data-node-context="Shape gives lines › Math">
+          <title>Curves · Lorenz, Aizawa ... · Shape gives lines › Math</title>
           <rect x="475" y="341" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="475" y="341" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="active" class="semantic-sigil s-backend" transform="translate(481 347) scale(0.6875)">
             <path d="M2 8h3l1.5-3.5L9 12l1.6-4H14"/>
           </g>
-          <text data-node-label="" x="521" y="373" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Lorenz</text>
-          <text x="521" y="385.3" class="t-muted" font-size="8" text-anchor="middle">three equations</text>
+          <text data-node-label="" x="521" y="373" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Curves</text>
+          <text x="521" y="385.3" class="t-muted" font-size="8" text-anchor="middle">Lorenz, Aizawa ...</text>
         </g>
 
         <g id="node-pcurve" data-node-id="pcurve" data-node-label="Curve painter" tabindex="0" role="button" aria-label="Focus Curve painter, draws thin lines, Shape gives lines › Paint" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="draws thin lines" data-node-context="Shape gives lines › Paint">
@@ -1176,15 +1176,15 @@ been cleared for every commercial, promotional, or redistributive use.</metadata
           <text x="655" y="385" class="t-muted" font-size="8" text-anchor="middle">draws thin lines</text>
         </g>
 
-        <g id="node-clifford" data-node-id="clifford" data-node-label="Clifford" tabindex="0" role="button" aria-label="Focus Clifford, points that jump, Shape gives millions of points › Math" aria-pressed="false" data-node-kind="backend" data-node-sublabel="points that jump" data-node-context="Shape gives millions of points › Math">
-          <title>Clifford · points that jump · Shape gives millions of points › Math</title>
+        <g id="node-clifford" data-node-id="clifford" data-node-label="Jumps" tabindex="0" role="button" aria-label="Focus Jumps, Clifford, fern ..., Shape gives millions of points › Math" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Clifford, fern ..." data-node-context="Shape gives millions of points › Math">
+          <title>Jumps · Clifford, fern ... · Shape gives millions of points › Math</title>
           <rect x="475" y="465" width="92" height="52" rx="8" class="c-mask"/>
           <rect x="475" y="465" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step: 12; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="active" class="semantic-sigil s-backend" transform="translate(481 471) scale(0.6875)">
             <path d="M2 8h3l1.5-3.5L9 12l1.6-4H14"/>
           </g>
-          <text data-node-label="" x="521" y="497" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Clifford</text>
-          <text x="521" y="509.3" class="t-muted" font-size="8" text-anchor="middle">points that jump</text>
+          <text data-node-label="" x="521" y="497" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Jumps</text>
+          <text x="521" y="509.3" class="t-muted" font-size="8" text-anchor="middle">Clifford, fern ...</text>
         </g>
 
         <g id="node-pdensity" data-node-id="pdensity" data-node-label="Density painter" tabindex="0" role="button" aria-label="Focus Density painter, counts the points, Shape gives millions of points › Paint" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="counts the points" data-node-context="Shape gives millions of points › Paint">

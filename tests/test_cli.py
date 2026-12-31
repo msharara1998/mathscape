@@ -59,7 +59,7 @@ def test_file_types(
         (["mandelbrot", "--zoom", "0"], "is not from"),
         (["lorenz", "--rho", "5"], "stop at a single point"),
         (["lorenz", "--sigma", "5000"], "fly off to infinity"),
-        (["clifford", "--a", "0", "--b", "0"], "land on one spot"),
+        (["clifford", "--a", "0", "--b", "0"], "only a few dots"),
         (["julia", "--resolution", "4k", "--width", "200"], "not both"),
         (["julia", "--width", "16384", "--height", "16384"], "too large"),
         (["julia", "--output", "a.gif"], "must end in"),

@@ -20,6 +20,8 @@ REFERENCE_PIXELS = 3840 * 2160
 # The outermost 0.5 % on each side is ignored when framing the picture, so that
 # a few wide loops do not shrink everything else.
 FRAME_PERCENTILES = (0.5, 99.5)
+# Round shapes are symmetric, so a cut-off tip would be visible at once.
+FULL_RANGE = (0.0, 100.0)
 X_PADDING = 0.06
 Y_PADDING = 0.08
 
@@ -65,10 +67,15 @@ def paint_curves(
     axes.set_axis_off()
 
     rotated_x, rotated_y = rotate(x, y, rotation)
-    x_limits = _padded_limits(rotated_x, X_PADDING)
-    y_limits = _padded_limits(rotated_y, Y_PADDING)
     if keep_proportions:
-        x_limits, y_limits = _equal_scale(x_limits, y_limits, canvas)
+        x_limits, y_limits = _equal_scale(
+            _padded_limits(rotated_x, X_PADDING, FULL_RANGE),
+            _padded_limits(rotated_y, Y_PADDING, FULL_RANGE),
+            canvas,
+        )
+    else:
+        x_limits = _padded_limits(rotated_x, X_PADDING)
+        y_limits = _padded_limits(rotated_y, Y_PADDING)
     axes.set_xlim(x_limits)
     axes.set_ylim(y_limits)
 
@@ -96,9 +103,11 @@ def _create_figure(canvas: Canvas, colors: LineColors) -> Figure:
     return Figure(figsize=figsize, dpi=dpi, facecolor=colors.background)
 
 
-def _padded_limits(values: FloatArray, padding: float) -> tuple[float, float]:
+def _padded_limits(
+    values: FloatArray, padding: float, percentiles: tuple[float, float] = FRAME_PERCENTILES
+) -> tuple[float, float]:
     """Return the range of the values, widened by a share of its length."""
-    low, high = np.percentile(values, FRAME_PERCENTILES)
+    low, high = np.percentile(values, percentiles)
     margin = (high - low) * padding
     return float(low - margin), float(high + margin)
 

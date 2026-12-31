@@ -19,6 +19,8 @@ class Lorenz(FlowShape):
     min_movement = 1.0
     # Slightly flattens the butterfly.
     height_scale = 0.98
+    # A few very wide loops would shrink the butterfly.
+    trim_outliers = True
     show_axis = True
     glow_positions = ((4, 0.43), (7, 0.72))
 

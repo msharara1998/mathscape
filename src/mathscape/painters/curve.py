@@ -17,11 +17,10 @@ from mathscape.themes import LineColors
 REFERENCE_DPI = 100
 REFERENCE_PIXELS = 3840 * 2160
 
-# The outermost 0.5 % on each side is ignored when framing the picture, so that
-# a few wide loops do not shrink everything else.
-FRAME_PERCENTILES = (0.5, 99.5)
-# Round shapes are symmetric, so a cut-off tip would be visible at once.
+# Percentiles of the positions that must be visible. Without the outermost 0.5 %
+# on each side, a few wide loops do not shrink everything else.
 FULL_RANGE = (0.0, 100.0)
+MAIN_PART = (0.5, 99.5)
 X_PADDING = 0.06
 Y_PADDING = 0.08
 
@@ -42,6 +41,7 @@ def paint_curves(
     *,
     rotation: float = 0.0,
     keep_proportions: bool = False,
+    trim_outliers: bool = False,
     show_axis: bool = False,
     glow_positions: Sequence[tuple[int, float]] = (),
 ) -> Image.Image:
@@ -55,6 +55,7 @@ def paint_curves(
         rotation: Counter-clockwise rotation in degrees.
         keep_proportions: Keep circles round if true. If false, stretch the lines
             until they fill the picture in both directions.
+        trim_outliers: Let the outermost 0.5 % of the lines leave the picture.
         show_axis: Draw a faint vertical axis with ticks through x = 0.
         glow_positions: Up to two glowing points. Each is a line number and a
             position along that line from 0 to 1.
@@ -67,20 +68,16 @@ def paint_curves(
     axes.set_axis_off()
 
     rotated_x, rotated_y = rotate(x, y, rotation)
+    percentiles = MAIN_PART if trim_outliers else FULL_RANGE
+    x_limits = _padded_limits(rotated_x, X_PADDING, percentiles)
+    y_limits = _padded_limits(rotated_y, Y_PADDING, percentiles)
     if keep_proportions:
-        x_limits, y_limits = _equal_scale(
-            _padded_limits(rotated_x, X_PADDING, FULL_RANGE),
-            _padded_limits(rotated_y, Y_PADDING, FULL_RANGE),
-            canvas,
-        )
-    else:
-        x_limits = _padded_limits(rotated_x, X_PADDING)
-        y_limits = _padded_limits(rotated_y, Y_PADDING)
+        x_limits, y_limits = _equal_scale(x_limits, y_limits, canvas)
     axes.set_xlim(x_limits)
     axes.set_ylim(y_limits)
 
     if show_axis:
-        _draw_axis(axes, x, y, rotation, colors)
+        _draw_axis(axes, x, y, rotation, percentiles, colors)
     _draw_lines(axes, rotated_x, rotated_y, colors)
     _draw_glows(axes, rotated_x, rotated_y, colors, glow_positions)
 
@@ -104,7 +101,7 @@ def _create_figure(canvas: Canvas, colors: LineColors) -> Figure:
 
 
 def _padded_limits(
-    values: FloatArray, padding: float, percentiles: tuple[float, float] = FRAME_PERCENTILES
+    values: FloatArray, padding: float, percentiles: tuple[float, float]
 ) -> tuple[float, float]:
     """Return the range of the values, widened by a share of its length."""
     low, high = np.percentile(values, percentiles)
@@ -127,11 +124,16 @@ def _equal_scale(
 
 
 def _draw_axis(
-    axes: Axes, x: FloatArray, y: FloatArray, rotation: float, colors: LineColors
+    axes: Axes,
+    x: FloatArray,
+    y: FloatArray,
+    rotation: float,
+    percentiles: tuple[float, float],
+    colors: LineColors,
 ) -> None:
     """Draw the faint vertical axis and its ticks."""
-    left, right = _padded_limits(x, X_PADDING)
-    bottom, top = _padded_limits(y, Y_PADDING)
+    left, right = _padded_limits(x, X_PADDING, percentiles)
+    bottom, top = _padded_limits(y, Y_PADDING, percentiles)
     tick = (right - left) * TICK_HALF_WIDTH
 
     segments = [((0.0, 0.0), (bottom, top), 0.9)]

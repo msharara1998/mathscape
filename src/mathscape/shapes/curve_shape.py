@@ -20,12 +20,14 @@ class CurveShape(Shape):
     Attributes:
         keep_proportions: Keep circles round if true, stretch the shape until it
             fills the picture if false.
+        trim_outliers: Let the outermost 0.5 % of the lines leave the picture.
         show_axis: Draw a faint vertical axis behind the lines.
         glow_positions: Up to two glowing points. Each is a line number and a
             position along that line from 0 to 1.
     """
 
     keep_proportions: ClassVar[bool] = False
+    trim_outliers: ClassVar[bool] = False
     show_axis: ClassVar[bool] = False
     glow_positions: ClassVar[tuple[tuple[int, float], ...]] = ()
 
@@ -52,6 +54,7 @@ class CurveShape(Shape):
             theme.line_colors,
             rotation=self.rotation,
             keep_proportions=self.keep_proportions,
+            trim_outliers=self.trim_outliers,
             show_axis=self.show_axis,
             glow_positions=self.glow_positions,
         )

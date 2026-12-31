@@ -23,6 +23,14 @@ BATCH_JUMPS = 20
 
 MILLION = 1_000_000
 
+# With many settings, all points end up on a few single spots. To find out, some
+# points jump until they settle. Then the squares of a fine grid that they touch
+# are counted.
+TEST_POINTS = 1000
+TEST_JUMPS = 500
+SQUARES_PER_SIDE = 400
+FEWEST_SQUARES = 50
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class PointShape(Shape):
@@ -48,6 +56,8 @@ class PointShape(Shape):
 
     def render(self, canvas: Canvas, theme: Theme) -> Image.Image:
         """Draw the shape with the density painter. See the base class."""
+        if self._count_squares() < FEWEST_SQUARES:
+            raise ValueError("these values give only a few dots; try values further from 0")
         batches = (rotate(x, y, self.rotation) for x, y in self.batches())
         return paint_density(batches, canvas, theme.gradient)
 
@@ -70,3 +80,14 @@ class PointShape(Shape):
                 x, y = self.jump(x, y, random)
                 batch_x[index], batch_y[index] = x, y
             yield batch_x.ravel(), batch_y.ravel()
+
+    def _count_squares(self) -> int:
+        """Count the small squares that some points touch after many jumps."""
+        random = np.random.default_rng(seed=0)
+        x, y = random.uniform(-1, 1, (2, TEST_POINTS))
+        for _ in range(TEST_JUMPS):
+            x, y = self.jump(x, y, random)
+        # The limit keeps points that almost share one spot in one square.
+        square_size = max(np.ptp(x), np.ptp(y), 1e-3) / SQUARES_PER_SIDE
+        squares = np.floor(np.array([x, y]) / square_size)
+        return np.unique(squares, axis=1).shape[1]

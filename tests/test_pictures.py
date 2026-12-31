@@ -1,4 +1,4 @@
-"""The pictures of Julia and Lorenz must stay the same as in the original tools."""
+"""The pictures must not change when the code changes."""
 
 from pathlib import Path
 
@@ -8,6 +8,7 @@ from PIL import Image
 
 from mathscape.cli import main
 from mathscape.registry import SHAPES
+from mathscape.shapes.point_shape import PointShape
 from mathscape.themes import THEMES
 
 REFERENCES = Path(__file__).parent / "references"
@@ -20,14 +21,16 @@ SMALL = ["--width", "320", "--height", "180"]
         ("julia-viridis", ["julia"]),
         ("julia-ember", ["julia", "--theme", "ember", "--c=-0.4+0.59j", "--zoom", "0.9"]),
         ("lorenz-classic", ["lorenz"]),
+        ("mandelbrot-frost", ["mandelbrot"]),
+        ("clifford-ember", ["clifford"]),
         (
             "lorenz-paper",
             ["lorenz", "--theme", "paper", "--rotation", "70", "--rho", "35", "--lines", "8"],
         ),
     ],
 )
-def test_matches_original_tool(reference: str, arguments: list[str], tmp_path: Path) -> None:
-    """The picture matches the one from the original tool."""
+def test_picture_stays_the_same(reference: str, arguments: list[str], tmp_path: Path) -> None:
+    """The picture matches the stored one."""
     output = tmp_path / "picture.png"
     main([*arguments, *SMALL, "--output", str(output)])
 
@@ -43,7 +46,7 @@ def test_matches_original_tool(reference: str, arguments: list[str], tmp_path: P
 def test_every_shape_works_with_every_theme(shape: str, theme: str, tmp_path: Path) -> None:
     """Each combination gives a picture of the right size that is not empty."""
     output = tmp_path / "picture.png"
-    quick = ["--points", "1"] if shape == "clifford" else []
+    quick = ["--points", "1"] if issubclass(SHAPES[shape], PointShape) else []
     main([shape, "--theme", theme, *quick, *SMALL, "--output", str(output)])
 
     image = Image.open(output)

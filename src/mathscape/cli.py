@@ -1,12 +1,13 @@
 """Command line interface, built from the registry of shapes."""
 
 import argparse
-from collections.abc import Sequence
-from dataclasses import fields
+from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import TypeVar
 
 from mathscape.canvas import Canvas
-from mathscape.options import whole_number
+from mathscape.factory import create_shape
+from mathscape.options import ValueType, WholeNumber, settings_of
 from mathscape.output import FORMATS, check_size, resolve_output, save_image
 from mathscape.registry import SHAPES
 from mathscape.shapes.base import Shape
@@ -21,6 +22,8 @@ RESOLUTIONS = {"1k": (1920, 1080), "2k": (2560, 1440), "4k": (3840, 2160)}
 # already more than 1 GB of memory.
 MAX_DRAW_PIXELS = 150_000_000
 
+T = TypeVar("T")
+
 
 def main(argv: Sequence[str] | None = None) -> None:
     """Run the command line tool.
@@ -34,16 +37,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         print_shapes()
         return
 
-    shape_type = SHAPES[args.command]
     # Errors from here on show the usage of the chosen shape, not of the whole tool.
     parser = shape_parsers[args.command]
     try:
         canvas = make_canvas(args)
         output = resolve_output(args.output, args.format, args.command)
         check_size(output, canvas.width, canvas.height)
-        shape = shape_type(
-            **{field.name: getattr(args, field.name) for field in fields(shape_type)}
-        )
+        names = [setting.name for setting in settings_of(SHAPES[args.command])]
+        shape = create_shape(args.command, **{name: getattr(args, name) for name in names})
         image = shape.render(canvas, THEMES[args.theme])
     except ValueError as error:
         parser.error(str(error))
@@ -113,17 +114,29 @@ def build_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.Argument
     return parser, shape_parsers
 
 
+def _argument_type(value_type: ValueType[T]) -> Callable[[str], T]:
+    """Adapt a value type to argparse, which hides the message of a ValueError."""
+
+    def convert(text: str) -> T:
+        try:
+            return value_type.convert(text)
+        except ValueError as error:
+            raise argparse.ArgumentTypeError(str(error)) from error
+
+    return convert
+
+
 def _add_shape_options(parser: argparse.ArgumentParser, shape: type[Shape]) -> None:
-    """Turn the fields of a shape into options."""
+    """Turn the settings of a shape into options."""
     group = parser.add_argument_group("shape")
-    for field in fields(shape):
-        help_text = field.metadata["help"]
-        if field.default is not None:
-            help_text += f" (default: {str(field.default).strip('()')})"
+    for setting in settings_of(shape):
+        help_text = setting.help_text
+        if setting.default is not None:
+            help_text += f" (default: {str(setting.default).strip('()')})"
         group.add_argument(
-            f"--{field.name.replace('_', '-')}",
-            type=field.metadata["parse"],
-            default=field.default,
+            f"--{setting.name.replace('_', '-')}",
+            type=_argument_type(setting.value_type),
+            default=setting.default,
             metavar="VALUE",
             help=help_text,
         )
@@ -145,13 +158,13 @@ def _add_picture_options(parser: argparse.ArgumentParser, shape: type[Shape]) ->
     for side, default in (("width", DEFAULT_WIDTH), ("height", DEFAULT_HEIGHT)):
         group.add_argument(
             f"--{side}",
-            type=whole_number(100, 16_384),
+            type=_argument_type(WholeNumber(100, 16_384)),
             metavar="PIXELS",
             help=f"{side}, instead of --resolution (default: {default})",
         )
     group.add_argument(
         "--scale",
-        type=whole_number(1, 8),
+        type=_argument_type(WholeNumber(1, 8)),
         default=2,
         metavar="TIMES",
         help="draw larger, then shrink; higher is smoother but slower (default: 2)",
